@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>バレたら没収！ v0.3</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <div id="shakeRoot" class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MEDAL HEIST v0.3 SOUND BUILD</p>
+        <h1>バレたら没収！</h1>
+      </div>
+      <div class="wallet">
+        <span>所持メダル</span>
+        <strong id="totalMedals">0</strong>
+      </div>
+    </header>
+
+    <section class="sound-panel">
+      <button id="soundToggle" class="sound-btn">🔇 音OFF</button>
+      <button id="bgmToggle" class="sound-btn">🎵 BGM OFF</button>
+      <label>
+        音量
+        <input id="volumeSlider" type="range" min="0" max="100" value="55" />
+      </label>
+    </section>
+
+    <main>
+      <section id="screenHome" class="screen active">
+        <div class="hero-card">
+          <div class="hero-rank">RISK × REWARD</div>
+          <h2>一歩進めば大当たり。<br>欲張れば全没収。</h2>
+          <p>
+            怪盗キャラを育てて、架空メダル施設に潜入。
+            稼いだら撤退。粘りすぎると警備AIに見つかります。
+          </p>
+          <div class="button-row">
+            <button class="primary glow" id="startBtn">潜入を始める</button>
+            <button class="secondary" id="trainFromHomeBtn">育成する</button>
+          </div>
+        </div>
+
+        <div class="panel character-panel">
+          <div class="panel-title">
+            <h3>現在の怪盗</h3>
+            <span class="tag">STARTER</span>
+          </div>
+          <div class="character-card">
+            <div class="avatar pulse-avatar">🦝</div>
+            <div>
+              <h4>新人怪盗ミナト</h4>
+              <p>撤退判断が命。まずはこの相棒で稼ぐ。</p>
+            </div>
+          </div>
+          <div id="statGridHome" class="stat-grid"></div>
+        </div>
+
+        <div class="ticker">
+          <span>警備AI巡回中</span>
+          <span>撤退タイミングが勝敗を分ける</span>
+          <span>音量ONでゲーム感アップ</span>
+        </div>
+
+        <div class="panel danger-note">
+          <h3>安全な世界観ルール</h3>
+          <p>
+            完全な架空アーケード設定です。現実の不正手口・実在機種・実在店舗は出しません。
+            ゲーム性は「押し引き」と「育成」です。
+          </p>
+        </div>
+      </section>
+
+      <section id="screenStage" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">SELECT AREA</p>
+            <h2>潜入先を選ぶ</h2>
+          </div>
+          <button class="ghost" data-nav="home">戻る</button>
+        </div>
+        <div id="stageList" class="stage-list"></div>
+      </section>
+
+      <section id="screenPlay" class="screen">
+        <div class="play-header">
+          <div>
+            <p class="eyebrow">INFILTRATION</p>
+            <h2 id="currentStageName">ステージ名</h2>
+          </div>
+          <button class="ghost" id="giveUpBtn">中断</button>
+        </div>
+
+        <div class="machine-card">
+          <div class="machine-top">
+            <span class="light red"></span>
+            <span class="light yellow"></span>
+            <span class="light green"></span>
+          </div>
+          <div class="reel-window">
+            <div class="reel">💰</div>
+            <div class="reel">🃏</div>
+            <div class="reel">💎</div>
+          </div>
+          <div class="machine-caption" id="machineCaption">潜入開始。施設の様子を見ている……</div>
+        </div>
+
+        <div class="status-card">
+          <div class="big-number">
+            <span>今回の獲得</span>
+            <strong id="runMedals">0</strong>
+          </div>
+          <div class="alert-meter">
+            <div class="meter-label">
+              <span>警戒度</span>
+              <strong id="alertText">0%</strong>
+            </div>
+            <div class="meter">
+              <div id="alertBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="event-box" id="eventLog">
+          潜入開始。まずは様子を見る。
+        </div>
+
+        <div class="button-grid">
+          <button class="primary glow" id="continueBtn">続行する</button>
+          <button class="success" id="retreatBtn">撤退する</button>
+          <button class="secondary" id="skillBtn">変装スキル</button>
+        </div>
+
+        <div class="panel compact">
+          <div class="risk-head">
+            <h3>判断メモ</h3>
+            <span id="riskChip" class="risk-chip safe">SAFE</span>
+          </div>
+          <p id="riskAdvice">警戒度が低いうちは続行しやすいです。</p>
+        </div>
+      </section>
+
+      <section id="screenResult" class="screen">
+        <div class="result-card" id="resultCard">
+          <div class="result-stamp" id="resultStamp">CLEAR</div>
+          <p class="eyebrow" id="resultEyebrow">結果</p>
+          <h2 id="resultTitle">撤退成功</h2>
+          <p id="resultMessage">メダルを持ち帰りました。</p>
+          <div class="result-medals">
+            <span>獲得メダル</span>
+            <strong id="resultMedals">0</strong>
+          </div>
+          <div class="button-row">
+            <button class="primary" data-nav="stage">もう一度潜入</button>
+            <button class="secondary" data-nav="train">育成する</button>
+            <button class="ghost" data-nav="home">ホーム</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenTrain" class="screen">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">UPGRADE</p>
+            <h2>怪盗育成</h2>
+          </div>
+          <button class="ghost" data-nav="home">戻る</button>
+        </div>
+        <div class="panel">
+          <div class="character-card">
+            <div class="avatar pulse-avatar">🦝</div>
+            <div>
+              <h4>新人怪盗ミナト</h4>
+              <p>持ち帰ったメダルで能力強化。強くなるほど押し引きの幅が増えます。</p>
+            </div>
+          </div>
+        </div>
+        <div id="trainingList" class="training-list"></div>
+        <div class="button-row">
+          <button class="secondary" id="saveBtn">セーブ</button>
+          <button class="danger" id="resetBtn">データリセット</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button data-nav="home">ホーム</button>
+      <button data-nav="stage">潜入</button>
+      <button data-nav="train">育成</button>
+    </nav>
+  </div>
+
+  <div id="fxLayer" class="fx-layer"></div>
+  <script src="script.js"></script>
+</body>
+</html>
